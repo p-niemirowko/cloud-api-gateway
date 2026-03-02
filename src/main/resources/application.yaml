@@ -10,7 +10,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080
+          issuer-uri: http://gateway:8080
 
   cloud:
     gateway:
@@ -18,19 +18,19 @@ spring:
         webflux:
           routes:
           - id: auth-oauth
-            uri: http://localhost:9000
+            uri: http://auth-service:9000
             predicates:
               - Path=/oauth2/**, /.well-known/**
 
           - id: auth-custom
-            uri: http://localhost:9000
+            uri: http://auth-service:9000
             predicates:
               - Path=/api/auth/**
             filters:
               - StripPrefix=2
 
           - id: property-service
-            uri: http://localhost:8081
+            uri: http://property-service:8081
             predicates:
               - Path=/properties/**
             filters:
